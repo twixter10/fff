@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Responsive Text Photo</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: monospace;
+}
+
+#textPhoto {
+    background-image: url("photo.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    font-size: 0.6vw;
+    line-height: 0.6vw;
+    letter-spacing: 0px;
+    word-spacing: 0px;
+
+    white-space: pre-wrap;
+    overflow: hidden;
+}
+</style>
+</head>
+
+<body>
+
+<div id="textPhoto"></div>
+
+<!-- MUSIC (dagdag lang, walang binago sa letter) -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `Salamat sa 3 taon mahigit na pagiging bff ko. Dami mo na talagang nalalaman sa buhay ko, 'no? e nung una hiyang-hiya pa ako sa’yo, tapos unang close lang natin nung concert pa ni Arthur. Salamat din kasi tuwing may problema ako, lagi kang nandiyan para makinig kahit alam kong marami ka ring pinagdadaanan. Pasensya na rin kung minsan matigas ulo ko at hindi ako nakikinig sa mga payo mo sa buhay or love life. Sa love life kasi, pag ikaw nag-aadvice, hindi talaga ako nakikinig... parehas kasi tayo sawi! Gaya-gaya ka kasi eh. If may problema ka, I’m always here para makinig. Huwag lang pera ha, Love you, bff!`;
+
+const img = new Image();
+img.src = "photo.jpg";
+
+img.onload = function() {
+
+    let imgRatio = img.width / img.height;
+    let screenRatio = window.innerWidth / window.innerHeight;
+
+    let width, height;
+
+    if (screenRatio > imgRatio) {
+        height = window.innerHeight;
+        width = height * imgRatio;
+    } else {
+        width = window.innerWidth;
+        height = width / imgRatio;
+    }
+
+    const box = document.getElementById("textPhoto");
+    box.style.width = width + "px";
+    box.style.height = height + "px";
+
+    let area = width * height;
+    let repeatCount = Math.floor(area / 30);
+
+    let text = "";
+    for (let i = 0; i < repeatCount; i++) {
+        text += message;
+    }
+
+    box.textContent = text;
+};
+
+// autoplay pag nag click kahit saan
+document.body.addEventListener("click", function() {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+window.addEventListener("resize", () => location.reload());
+</script>
+
+</body>
+</html>
